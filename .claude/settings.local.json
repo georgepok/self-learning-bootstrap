@@ -1,0 +1,30 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python -m venv:*)",
+      "Bash(source venv/bin/activate:*)",
+      "Bash(pip install:*)",
+      "Bash(python3.12:*)",
+      "Bash(python3.11:*)",
+      "Bash(python3.10:*)",
+      "Bash(brew install:*)",
+      "Bash(rm:*)",
+      "Bash(/opt/homebrew/bin/python3.12:*)",
+      "Bash(python check_system.py:*)",
+      "Bash(python experiments/generate_episodes.py:*)",
+      "Bash(python experiments/stage1_training.py:*)",
+      "Bash(python:*)",
+      "Bash(pkill:*)",
+      "Bash(tee:*)",
+      "Bash(cat:*)",
+      "Bash(find:*)",
+      "Bash(chmod:*)",
+      "Bash(kill:*)",
+      "Bash(PYTHONPATH=/Users/George/Documents/GitHub/self-learning-bootstrap/src:$PYTHONPATH python:*)",
+      "Bash(git init:*)",
+      "Bash(git add:*)"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}

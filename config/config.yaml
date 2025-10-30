@@ -1,0 +1,157 @@
+# Self-Learning Bootstrap Configuration
+
+# LM Studio Settings
+lm_studio:
+  host: "localhost"
+  port: 1234
+  model_name: "qwen3-4b"
+  timeout: 60
+  max_retries: 3
+
+# Model Parameters
+model:
+  temperature: 0.7
+  max_tokens: 2048
+  top_p: 0.9
+  top_k: 40
+  repeat_penalty: 1.1
+
+# Data Generation Settings
+data_generation:
+  num_episodes: 1000
+  episode_types:
+    - "rule_injection"      # Inject explicit rules
+    - "pattern_learning"    # Learn from examples
+    - "capability_gain"     # New task capability
+    - "correction"          # Error correction
+    - "negative"            # No learning occurred
+  
+  task_domains:
+    - "math"
+    - "reasoning"
+    - "code"
+    - "language"
+    - "factual"
+  
+  difficulty_levels:
+    - "simple"
+    - "medium"
+    - "complex"
+
+# Stage 1: Learning Detection
+stage1:
+  batch_size: 16
+  learning_rate: 0.00002
+  num_epochs: 10  # Full training run
+  warmup_steps: 100
+  eval_steps: 50
+  save_steps: 200
+  
+  # Classification thresholds
+  positive_threshold: 0.5
+  confidence_threshold: 0.8
+  
+  # Data split
+  train_ratio: 0.7
+  val_ratio: 0.15
+  test_ratio: 0.15
+
+# Stage 2: Pattern Extraction
+stage2:
+  learning_rate: 0.0001
+  batch_size: 16
+  num_epochs: 10
+  extraction_method: "attention_based"
+  pattern_embedding_dim: 2048
+  hidden_dim: 512
+  num_heads: 8
+  num_layers: 3
+  type_weight: 1.0
+  confidence_weight: 0.5
+  embedding_weight: 0.3
+
+# Stage 3: Stability Assessment
+stage3:
+  learning_rate: 0.0001
+  batch_size: 16
+  num_epochs: 10
+  stability_window: 10
+  generalization_tests: 5
+  confidence_decay: 0.95
+  hidden_dim: 512
+  num_layers: 3
+  score_weight: 1.0
+  class_weight: 0.8
+  generalization_weight: 1.2
+  confidence_weight: 0.5
+  risk_weight: 0.7
+
+# Stage 4: Consolidation Policy (GRPO)
+stage4:
+  learning_rate: 0.00003
+  grpo_epochs: 5
+  group_size: 4
+  samples_per_state: 4  # Number of actions to sample per episode for GRPO
+  kl_penalty: 0.01
+  advantage_normalization: true
+  hidden_dim: 512
+  num_layers: 3
+  reward_components:
+    generalization: 1.0
+    storage_cost: -0.5
+    stability: 0.8
+
+# Logging
+logging:
+  log_level: "INFO"
+  log_dir: "logs"
+  tensorboard_dir: "logs/tensorboard"
+  save_model_dir: "models"
+  
+  # Wandb (optional)
+  use_wandb: false
+  wandb_project: "self-learning-bootstrap"
+  wandb_entity: null
+
+# Evaluation
+evaluation:
+  metrics:
+    - "accuracy"
+    - "precision"
+    - "recall"
+    - "f1"
+    - "confusion_matrix"
+  
+  test_domains:
+    - "in_distribution"
+    - "out_of_distribution"
+    - "transfer"
+
+# Experiment Settings
+experiment:
+  seed: 42
+  device: "mps"  # Use "cuda" for NVIDIA, "mps" for Apple Silicon, "cpu" otherwise
+  mixed_precision: false
+  gradient_accumulation_steps: 1
+  max_grad_norm: 1.0
+
+# Synthetic Episode Parameters
+episode_params:
+  context_length: 512
+  min_examples: 3
+  max_examples: 10
+  
+  # Learning signal strength
+  weak_learning: 0.3    # Subtle improvement
+  strong_learning: 0.8  # Clear improvement
+  
+  # Noise levels
+  task_noise: 0.1
+  measurement_noise: 0.05
+
+# Bootstrap Settings
+bootstrap:
+  use_self_generated: false
+  self_gen_start_epoch: 5
+  human_validation_rate: 0.1
+  quality_threshold: 0.85
